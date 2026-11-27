@@ -15,6 +15,8 @@ export interface NavItem {
 export interface Profile {
   name: string;
   firstName: string;
+  /** Name shown big in the hero */
+  displayName: string;
   title: string;
   tagline: string;
   location: string;

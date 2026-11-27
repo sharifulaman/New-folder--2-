@@ -39,7 +39,7 @@ export default function Hero() {
       <div className="intro">
         <p className="hello">Hello</p>
         <h1>
-          I’m <strong>{profile.firstName}</strong>
+          I’m <strong>{profile.displayName}</strong>
         </h1>
         <p className="tag">{profile.tagline}</p>
         <div className="intro-actions">
@@ -80,9 +80,6 @@ export default function Hero() {
       <Deco shape="cube-b" className="c2" depth={26} />
       <Deco shape="cube-c" className="c3" depth={16} />
       <Deco shape="smiley" className="face" depth={18} />
-      <a className="round next" href="#about" aria-label="Next section">
-        <Icon id="chev-r" />
-      </a>
     </header>
   );
 }

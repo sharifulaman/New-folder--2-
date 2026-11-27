@@ -109,11 +109,11 @@ img { max-width: 100%; }
 .socials a:hover { color: var(--accent); translate: 3px 0; }
 .socials svg { width: calc(22 * var(--u)); height: calc(22 * var(--u)); }
 
-.intro { position: absolute; left: calc(240 * var(--u) + var(--pad)); top: calc(255 * var(--u)); z-index: 2; }
+.intro { position: absolute; left: calc(240 * var(--u) + var(--pad)); top: calc(215 * var(--u)); z-index: 2; }
 .intro .hello { font-size: calc(18 * var(--u)); line-height: calc(24 * var(--u)); }
 .intro .hello::before { right: calc(100% + 15 * var(--u)); width: calc(31 * var(--u)); }
 .intro h1 { margin-top: calc(16 * var(--u)); font-size: calc(60 * var(--u)); line-height: calc(70 * var(--u)); font-weight: 300; letter-spacing: -.012em; white-space: nowrap; }
-.intro h1 strong { font-weight: 700; letter-spacing: -.022em; }
+.intro h1 strong { display: block; font-size: calc(88 * var(--u)); line-height: calc(96 * var(--u)); font-weight: 800; letter-spacing: -.03em; }
 .tag { margin-top: calc(12 * var(--u)); font-size: calc(20 * var(--u)); line-height: calc(30 * var(--u)); max-width: calc(520 * var(--u)); color: var(--text-2); }
 .intro-actions { display: flex; gap: calc(14 * var(--u)); margin-top: calc(36 * var(--u)); }
 .intro .btn { width: calc(140 * var(--u)); height: calc(50 * var(--u)); font-size: calc(17 * var(--u)); border-radius: calc(9 * var(--u)); }
@@ -458,7 +458,7 @@ html[data-theme="light"] .lamp-sm .lamp-shade { stroke: #2b2b2b; }
 html[data-theme="light"] .lamp-sm .lamp-metal { fill: #3a3a3a; }
 .lamp-sm svg { height: 100%; width: auto; margin-inline: auto; }
 .page-head-bar .bar-lamp { margin-left: auto; }
-.sticky-nav .bar-lamp { margin-left: 10px; }
+@media (min-width: 961px) { .sticky-nav .bar-lamp { margin-left: 10px; } }
 
 /* ======================================================
    LIGHT MODE (lamp on): same design, paper-white surfaces, ink text
@@ -541,7 +541,7 @@ html[data-theme="light"] .post { color: #fff; --text-2: #e0e0e0; }
 }
 @media (max-width: 860px), (orientation: portrait) {
   :root { --edge: 14px; --frame-bw: 4px; --frame-br: 20px; }
-  .hero { --u: 1px; --vy: 0px; margin-block: 0; height: auto; min-height: 100svh; justify-content: center; display: flex; flex-direction: column; align-items: center; padding: 96px 36px 64px; text-align: center; }
+  .hero { --u: 1px; --vy: 0px; margin-block: 0; height: auto; min-height: 100svh; justify-content: center; display: flex; flex-direction: column; align-items: center; padding: 96px 36px 128px; text-align: center; }
   .hero-frame, .hero::before { top: 14px; bottom: 0; }
   .hero .menu-btn { left: 38px; top: 42px; width: 28px; height: 24px; }
   .hero .menu-btn span { height: 3px; }
@@ -552,23 +552,24 @@ html[data-theme="light"] .post { color: #fff; --text-2: #e0e0e0; }
   .intro .hello { font-size: 16px; line-height: 1.5; }
   .intro .hello::before { right: calc(100% + 12px); width: 28px; }
   .intro h1 { margin-top: 8px; font-size: clamp(34px, 10vw, 60px); line-height: 1.15; white-space: normal; }
+  .intro h1 strong { font-size: clamp(40px, 12vw, 72px); line-height: 1.05; }
   .tag { margin: 10px auto 0; font-size: 17px; line-height: 1.55; max-width: 30ch; }
   .intro-actions { justify-content: center; margin-top: 24px; gap: 12px; }
   .intro .btn { width: 140px; height: 50px; font-size: 16px; border-radius: 9px; }
   .socials { order: 3; flex-direction: row; gap: 26px; margin-top: 30px; }
   .socials a, .socials svg { width: 24px; height: 24px; }
   .scroll, .next, .c3, .c5 { display: none; }
-  .c1 { width: 60px; right: 30px; top: 0; }
+  .c1 { width: 52px; right: auto; left: calc(50% - 26px); top: -8px; }
   .c2 { width: 56px; left: 2px; top: calc(100% - 34px); }
   .c4 { width: 40px; right: auto; left: 30px; top: 120px; }
   .face { width: 48px; right: 0; top: 34%; }
   .bento { margin-top: 20px; gap: 18px; }
-  .lamp-lg { width: 62px; right: 26px; top: auto; bottom: 46px; }
+  .lamp-lg { width: 54px; right: 28px; top: auto; bottom: 24px; }
   .lamp-lg::after { display: none; }
   html[data-theme="light"] .hero::after { display: none; }
 }
 @media (max-width: 700px) {
-  .card { padding: 24px 20px 24px; }
+  .card { padding: 24px 20px 24px; min-height: 0; }
   .b-quote .contact { grid-template-columns: 1fr; }
   .b-blog .posts { grid-template-columns: 1fr; max-width: none; gap: 12px; }
   .b-blog .post { aspect-ratio: 16 / 9; }

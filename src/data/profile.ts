@@ -5,6 +5,7 @@ import type { AboutContent, NavItem, Profile, Skill, SocialLink } from "../types
 export const profile: Profile = {
   name: "Md Shariful Aman",
   firstName: "Shariful",
+  displayName: "Shariful Aman",
   title: "Software Developer",
   tagline: "A software developer building mobile, web and backend products from Dhaka, Bangladesh.",
   location: "Dhaka, Bangladesh",
