@@ -2,51 +2,41 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <!-- Sets the theme before first paint to avoid a flash of the wrong theme.
-         "portfolio-theme" must match THEME_STORAGE_KEY in src/context/ThemeContext.tsx. -->
-    <script>
-      (function () {
-        try {
-          var stored = localStorage.getItem("portfolio-theme");
-          document.documentElement.dataset.theme = stored === "light" ? "light" : "dark";
-        } catch {
-          document.documentElement.dataset.theme = "dark";
-        }
-      })();
-    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark light" />
-    <meta name="theme-color" content="#050505" />
+    <meta name="theme-color" content="#0d0d0d" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Shariful Aman" />
 
-    <title>Shariful Aman — Software Engineer</title>
+    <title>Shariful Aman | Software Developer</title>
     <meta
       name="description"
-      content="Shariful Aman is a software engineer building scalable web, mobile, and backend products with modern engineering practices."
+      content="Shariful Aman is a software developer building mobile, web and backend products with Flutter, React, Go and PostgreSQL."
     />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://www.sharifulaman.dev/" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Shariful Aman — Software Engineer" />
+    <meta property="og:title" content="Shariful Aman — Software Developer" />
     <meta
       property="og:description"
-      content="Software engineer building scalable web, mobile, and backend products with modern engineering practices."
+      content="Software developer building mobile, web and backend products with Flutter, React, Go and PostgreSQL."
     />
     <meta property="og:url" content="https://www.sharifulaman.dev/" />
     <meta property="og:image" content="https://www.sharifulaman.dev/images/profile/shariful.svg" />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Shariful Aman — Software Engineer" />
+    <meta name="twitter:title" content="Shariful Aman — Software Developer" />
     <meta
       name="twitter:description"
-      content="Software engineer building scalable web, mobile, and backend products with modern engineering practices."
+      content="Software developer building mobile, web and backend products with Flutter, React, Go and PostgreSQL."
     />
     <meta name="twitter:image" content="https://www.sharifulaman.dev/images/profile/shariful.svg" />
 
@@ -55,14 +45,23 @@
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Shariful Aman",
-        "jobTitle": "Software Engineer",
+        "jobTitle": "Software Developer",
         "url": "https://www.sharifulaman.dev/",
         "sameAs": [
-          "https://linkedin.com/in/sharifulaman",
-          "https://github.com/sharifulaman",
-          "https://x.com/sharifulaman"
+          "https://linkedin.com/in/sharifulamann",
+          "https://github.com/sharifulaman"
         ]
       }
+    </script>
+    <script>
+      // Apply the saved lamp/theme choice before first paint (dark by default)
+      try {
+        if (localStorage.getItem("theme") === "light") {
+          document.documentElement.dataset.theme = "light";
+          document.documentElement.style.colorScheme = "light";
+          document.querySelector('meta[name="theme-color"]').setAttribute("content", "#e9e8e4");
+        }
+      } catch (e) {}
     </script>
   </head>
   <body>

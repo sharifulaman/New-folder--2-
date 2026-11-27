@@ -1,9 +1,4 @@
-export interface NavItem {
-  label: string;
-  href: string;
-}
-
-export type SocialIconKey = "linkedin" | "github" | "twitter" | "mail";
+export type SocialIconKey = "linkedin" | "github" | "mail";
 
 export interface SocialLink {
   label: string;
@@ -11,140 +6,93 @@ export interface SocialLink {
   icon: SocialIconKey;
 }
 
-export interface TechStackItem {
+export interface NavItem {
   label: string;
-  icon: string;
+  /** "/#section" for home sections, "/path" for pages */
+  href: string;
 }
 
 export interface Profile {
   name: string;
   firstName: string;
-  lastName: string;
   title: string;
-  greeting: string;
   tagline: string;
-  availability: string;
+  location: string;
   email: string;
-  responseTime: string;
-  heroPhrases: string[];
-}
-
-export type StatIconKey = "briefcase" | "boxes" | "layers" | "shield-check";
-
-export interface Stat {
-  icon: StatIconKey;
-  value: string;
-  label: string;
-}
-
-export interface AboutImage {
-  src: string;
-  alt: string;
+  phone?: string;
+  resume: string;
+  portrait: string;
+  heroImage: string;
 }
 
 export interface AboutContent {
-  eyebrow: string;
-  heading: string;
-  paragraph: string;
-  statValue: string;
-  statLabel: string;
-  images: AboutImage[];
+  heading: [before: string, highlight: string, after: string];
+  paragraphs: string[];
+  facts: { label: string; value: string }[];
 }
 
-export interface SkillsExperienceContent {
-  eyebrow: string;
-  overlayLines: string[];
-  coreSkills: string[];
-}
-
-export interface ContactContent {
-  eyebrow: string;
-  heading: string;
-  paragraph: string;
-  email: string;
-  availability: string;
-  responseTime: string;
-  interests: string[];
-}
-
-export interface FinalCtaContent {
-  heading: string;
-  subheading: string;
-  buildLines: string[];
-  whyWorkWithMe: string;
-  benefits: string[];
-}
-
-export interface FooterContent {
-  brand: string;
-  copyright: string;
-  tagline: string;
-  sidebarQuote: string;
-}
-
-export interface ExpertiseItem {
-  id: string;
-  icon: string;
-  title: string;
-  description: string;
-  technologies: string[];
-}
+export type ProjectGroup = "Mobile" | "Web" | "Data & ML" | "Desktop";
 
 export interface ProjectLinks {
   live?: string;
   github?: string;
+  paper?: string;
 }
 
 export interface Project {
   id: string;
   title: string;
   year: string;
+  group: ProjectGroup;
   category: string;
-  description: string;
-  image: string;
+  /** One line, shown on cards */
+  summary: string;
+  /** Longer copy for the detail page */
+  overview: string;
+  role: string;
+  highlights: string[];
   technologies: string[];
+  image?: string;
+  /** "contain" for logos, "cover" for screenshots/photos */
+  imageFit?: "contain" | "cover";
   featured: boolean;
   links: ProjectLinks;
-}
-
-export interface CaseStudyMetric {
-  value: string;
-  label: string;
-}
-
-export interface CaseStudy {
-  id: string;
-  title: string;
-  description: string;
-  challenge: string;
-  solution: string;
-  image: string;
-  metrics: CaseStudyMetric[];
-}
-
-export interface ResultMetric {
-  id: string;
-  value: string;
-  label: string;
-  description: string;
-  category: string;
-}
-
-export interface Testimonial {
-  id: string;
-  name: string;
-  role: string;
-  company: string;
-  avatar: string;
-  rating: number;
-  quote: string;
+  metrics?: { value: string; label: string }[];
 }
 
 export interface ExperienceItem {
   id: string;
+  kind: "work" | "education";
   role: string;
   company: string;
   period: string;
   description: string;
+  /** Optional bullet points under the description */
+  points?: string[];
   technologies: string[];
+}
+
+export interface Skill {
+  label: string;
+  icon: string;
+}
+
+export type PostCoverKind = "code" | "mug" | "desk";
+
+export type PostBlock =
+  | { type: "p"; text: string }
+  | { type: "h"; text: string }
+  | { type: "list"; items: string[] }
+  | { type: "code"; text: string };
+
+export interface Post {
+  slug: string;
+  title: string;
+  excerpt: string;
+  status: "Draft" | "Published";
+  date?: string;
+  readTime: string;
+  tags: string[];
+  cover: PostCoverKind;
+  body: PostBlock[];
 }

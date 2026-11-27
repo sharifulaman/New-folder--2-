@@ -1,50 +1,109 @@
-import type { AboutContent, ContactContent, FinalCtaContent, FooterContent, Profile, SkillsExperienceContent, Stat } from "../types";
+import type { AboutContent, NavItem, Profile, Skill, SocialLink } from "../types";
+
+// Grades (CGPA / GPA) are intentionally not shown anywhere on the site.
 
 export const profile: Profile = {
-  name: "Md Shariful Aman", firstName: "Shariful", lastName: "Aman",
-  title: "Graduate Software Engineer", greeting: "Hey there, I'm",
-  tagline: "Building scalable applications, intelligent systems, and clean digital experiences.",
-  availability: "Based in Dhaka, Bangladesh", email: "sharifulamann@gmail.com",
-  responseTime: "Typically reply within 24 hours", heroPhrases: ["Mobile", "Web", "Data", "Learn"],
+  name: "Md Shariful Aman",
+  firstName: "Shariful",
+  title: "Software Developer",
+  tagline: "A software developer building mobile, web and backend products from Dhaka, Bangladesh.",
+  location: "Dhaka, Bangladesh",
+  email: "sharifulamann@gmail.com",
+  // phone: "+880 1XXX-XXXXXX",
+  resume: "/resume/shariful-aman-resume.pdf",
+  portrait: "/images/profile/shariful.svg",
+  /** 3D character in the home hero. Save a transparent PNG here. */
+  heroImage: "/images/hero/mascot.png",
 };
 
-export const stats: Stat[] = [
-  { icon: "briefcase", value: "2", label: "Professional Internships" },
-  { icon: "boxes", value: "4", label: "CV-listed Projects" },
-  { icon: "layers", value: "1", label: "Research Project" },
-  { icon: "shield-check", value: "3.56 / 4.0", label: "AIUB CGPA" },
-];
-
 export const about: AboutContent = {
-  eyebrow: "About", heading: "I turn complex problems into maintainable, user-focused software.",
-  paragraph: "I'm a Computer Science & Engineering graduate from AIUB with hands-on experience in Flutter mobile development, full-stack web systems, backend development, databases, networking, and machine learning.",
-  statValue: "BSc CSE", statLabel: "American International University-Bangladesh, graduated November 2025.",
-  images: [
-    { src: "/images/about/dashboard.svg", alt: "Dashboard interface preview" },
-    { src: "/images/about/mobile.svg", alt: "Mobile application interface preview" },
-    { src: "/images/about/editor.svg", alt: "Code editor preview" },
+  heading: ["I ", "design & develop", " clean, useful software"],
+  paragraphs: [
+    "I’m a Software Developer at Software Lighthouse, building and maintaining applications for inventory, manufacturing, supply-chain and care-management systems with Flutter, React, Go and PostgreSQL.",
+    "I build features end to end: user interfaces, backend APIs and database-driven workflows. I integrate frontend and backend services, debug production issues and improve existing systems based on business requirements.",
+    "I studied Computer Science & Engineering at American International University-Bangladesh (AIUB), where my research compared transformer-based and classical machine learning models for predicting thyroid disorders.",
+  ],
+  facts: [
+    { label: "Based in", value: "Dhaka, Bangladesh" },
+    { label: "Role", value: "Junior Software Developer" },
+    { label: "Degree", value: "BSc CSE, AIUB" },
+    { label: "Languages", value: "Bengali, English" },
   ],
 };
 
-export const skillsExperience: SkillsExperienceContent = {
-  eyebrow: "Skills & Experience", overlayLines: ["Build.", "Learn.", "Improve."],
-  coreSkills: ["Flutter", "Dart", "Next.js", "NestJS", "C#", "Python", "SQL", "PostgreSQL", "REST APIs", "Git"],
-};
+export const socialLinks: SocialLink[] = [
+  { label: "LinkedIn", href: "https://linkedin.com/in/sharifulamann", icon: "linkedin" },
+  { label: "GitHub", href: "https://github.com/sharifulaman", icon: "github" },
+  { label: "Email", href: "mailto:sharifulamann@gmail.com", icon: "mail" },
+];
 
-export const contact: ContactContent = {
-  eyebrow: "Contact", heading: "Let's build something useful.",
-  paragraph: "I'm open to graduate software engineering roles, product collaborations, and research conversations.",
-  email: "sharifulamann@gmail.com", availability: "Available", responseTime: "Typically reply within 24 hours",
-  interests: ["Full-time role", "Contract / freelance", "Product collaboration", "Research collaboration", "Something else"],
-};
+export const navigation: NavItem[] = [
+  { label: "Home", href: "/" },
+  { label: "About me", href: "/#about" },
+  { label: "Education", href: "/#education" },
+  { label: "Experience", href: "/#experience" },
+  { label: "Skills", href: "/#skills" },
+  { label: "Featured works", href: "/#works" },
+  { label: "All projects", href: "/projects" },
+  { label: "Blog", href: "/blog" },
+  { label: "Get a quote", href: "/#contact" },
+];
 
-export const finalCta: FinalCtaContent = {
-  heading: "Have an idea, product, or technical challenge?", subheading: "Let's turn it into reliable software.",
-  buildLines: ["Build.", "Ship.", "Improve."], whyWorkWithMe: "What I bring",
-  benefits: ["Flutter Development", "Full-Stack Thinking", "REST APIs", "Database Design", "Machine Learning", "Responsive UI", "Collaborative Delivery"],
-};
+/** `icon` keys map to react-icons/si in components/home/Skills.tsx. Shown grouped, in this order. */
+export const skills: { label: string; items: Skill[] }[] = [
+  { label: "Languages", items: [
+    { label: "Dart", icon: "dart" },
+    { label: "JavaScript", icon: "js" },
+    { label: "TypeScript", icon: "ts" },
+    { label: "Go", icon: "go" },
+    { label: "Python", icon: "python" },
+    { label: "Java", icon: "java" },
+    { label: "C", icon: "c" },
+    { label: "C++", icon: "cpp" },
+    { label: "C# / ASP.NET", icon: "dotnet" },
+    { label: "PHP", icon: "php" },
+  ] },
+  { label: "Mobile & Frontend", items: [
+    { label: "Flutter", icon: "flutter" },
+    { label: "React", icon: "react" },
+    { label: "Next.js", icon: "next" },
+    { label: "Vue", icon: "vue" },
+    { label: "Vite", icon: "vite" },
+    { label: "HTML5", icon: "html" },
+    { label: "CSS3", icon: "css" },
+  ] },
+  { label: "Backend & Databases", items: [
+    { label: "NestJS", icon: "nest" },
+    { label: "PostgreSQL", icon: "postgres" },
+    { label: "MySQL", icon: "mysql" },
+  ] },
+  { label: "Tools & Platforms", items: [
+    { label: "Git", icon: "git" },
+    { label: "GitHub", icon: "github" },
+    { label: "GitLab", icon: "gitlab" },
+    { label: "Bitbucket", icon: "bitbucket" },
+    { label: "Postman", icon: "postman" },
+    { label: "Figma", icon: "figma" },
+    { label: "Linux", icon: "linux" },
+    { label: "MikroTik", icon: "mikrotik" },
+  ] },
+];
 
-export const footer: FooterContent = {
-  brand: "Shariful Aman", copyright: `© ${new Date().getFullYear()} Md Shariful Aman. All rights reserved.`,
-  tagline: "Built with curiosity, care, and clean code.", sidebarQuote: "Building useful software, one problem at a time.",
-};
+/** Skills without a logo, grouped as on the CV */
+export const skillGroups: { label: string; items: string[] }[] = [
+  { label: "Backend & APIs", items: ["REST APIs", "WebSocket", "API Integration"] },
+  { label: "Databases", items: ["SQL", "PL/SQL", "Database Design"] },
+  { label: "Networking", items: ["VLANs", "Static / Dynamic Routing", "Bandwidth Management", "Network Troubleshooting"] },
+  { label: "Machine Learning", items: ["FT-Transformer", "SVM", "Random Forest", "SMOTE", "Data Preprocessing", "Model Evaluation"] },
+  { label: "Computer Science", items: ["Data Structures & Algorithms", "OOP", "DBMS", "Operating Systems", "Problem Solving"] },
+];
+
+/** Shown in the Education card */
+export const certifications: { title: string; issuer: string }[] = [
+  { title: "IT Essentials: PC Hardware and Software", issuer: "Cisco Networking Academy" },
+  { title: "Industrial Training on Advanced Network Device Configuration and Management", issuer: "Cisco, Juniper and MikroTik platforms" },
+  { title: "Python Certification", issuer: "DataCamp" },
+  { title: "SQL Advanced", issuer: "HackerRank" },
+];
+
+export const volunteering = { role: "Organizer", org: "AIUB Environment Club" };
